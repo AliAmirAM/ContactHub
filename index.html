@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub | Smart Contact Manager</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div
+        class="container-fluid app-container d-flex align-items-center justify-content-between"
+      >
+        <a
+          class="brand d-flex align-items-center text-decoration-none"
+          href="#"
+        >
+          <span class="brand-mark"
+            ><i class="fa-solid fa-address-book"></i
+          ></span>
+          <span
+            ><strong>Contact<span>Hub</span></strong
+            ><small>Smart Contact Manager</small></span
+          >
+        </a>
+        <div class="top-actions d-flex align-items-center">
+          <button
+            id="addContantBtn"
+            class="add-contact"
+            onclick="clearCard()"
+            type="button"
+            data-bs-toggle="modal"
+            data-bs-target="#contactModal"
+          >
+            <i class="fa-solid fa-plus"></i> Add Contact
+          </button>
+          <button class="icon-button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+          </button>
+          <button class="icon-button" aria-label="Settings">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <img
+            class="user-photo"
+            src="images/imgi_1.jpg"
+            alt="Ali's profile photo"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main class="app-container py-4 py-md-5">
+      <section class="row g-3 g-md-4 stats mb-4 mb-md-5">
+        <div class="col-md-4">
+          <article class="stat-card">
+            <span class="stat-icon total"
+              ><i class="fa-solid fa-users"></i
+            ></span>
+            <div>
+              <p>Total</p>
+              <strong id="totalCount"></strong>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="stat-card">
+            <span class="stat-icon favorite"
+              ><i class="fa-solid fa-star"></i
+            ></span>
+            <div>
+              <p>Favorites</p>
+              <strong id="favoriteCount"></strong>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="stat-card">
+            <span class="stat-icon emergency"
+              ><i class="fa-solid fa-heart-pulse"></i
+            ></span>
+            <div>
+              <p>Emergency</p>
+              <strong id="emergencyCount"></strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="row g-4 g-xl-5">
+        <section class="col-lg-8">
+          <div class="section-heading">
+            <h1>All Contacts</h1>
+            <p>
+              Manage and organize your <span id="contactCount">1</span> contacts
+            </p>
+          </div>
+          <label class="search-box mb-4" for="search"
+            ><i class="fa-solid fa-magnifying-glass"></i
+            ><input
+              id="search"
+              type="search"
+              oninput="search()"
+              placeholder="Search by name, phone, or email..."
+          /></label>
+          <div id="contactList" class="row justify-content-between gy-2">
+            <!-- <div class="inner col-md-6 px-2">
+              <article
+                class="contact-card"
+                data-name="ali"
+                data-phone="01032092971"
+                data-email="aliamir@gmail.com"
+                data-location="New Fayoum City"
+              >
+                <div class="contact-main">
+                  <div class="initial-avatar">
+                    A
+                    <i class="fa-solid fa-star badge-star d-none"></i
+                    ><i
+                      class="fa-solid fa-heart-circle-check badge-heart d-none"
+                    ></i>
+                  </div>
+                  <div class="contact-copy">
+                    <h2>ali</h2>
+                    <p>
+                      <span class="detail-icon phone"
+                        ><i class="fa-solid fa-phone"></i></span
+                      >01032092971
+                    </p>
+                  </div>
+                </div>
+                <div class="contact-info">
+                  <p>
+                    <span class="detail-icon email"
+                      ><i class="fa-solid fa-envelope"></i></span
+                    >aliamir@gmail.com
+                  </p>
+                  <p>
+                    <span class="detail-icon location"
+                      ><i class="fa-solid fa-location-dot"></i></span
+                    >New Fayoum City
+                  </p>
+                  <div class="tags">
+                    <span class="family">Family</span
+                    ><span class="urgent"
+                      ><i class="fa-solid fa-heart-pulse"></i> Emergency</span
+                    >
+                  </div>
+                </div>
+                <footer class="contact-actions">
+                  <div>
+                    <button class="action call" aria-label="Call ali">
+                      <i class="fa-solid fa-phone"></i></button
+                    ><button class="action mail" aria-label="Email ali">
+                      <i class="fa-solid fa-envelope"></i>
+                    </button>
+                  </div>
+                  <div>
+                    <button
+                      class="action star-toggle active"
+                      aria-label="Toggle favorite"
+                    >
+                      <i class="fa-solid fa-star"></i></button
+                    ><button
+                      class="action heart-toggle active"
+                      aria-label="Toggle emergency"
+                    >
+                      <i class="fa-solid fa-heart-pulse"></i></button
+                    ><button class="action edit" aria-label="Edit contact">
+                      <i class="fa-solid fa-pen"></i></button
+                    ><button class="action delete" aria-label="Delete contact">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </footer>
+              </article>
+            </div> -->
+          </div>
+          <p id="emptyState" class="empty-state d-none">
+            No contacts match your search.
+          </p>
+        </section>
+
+        <aside class="col-lg-4 quick-panels">
+          <section class="quick-card favorite-card">
+            <header>
+              <span class="quick-icon"><i class="fa-solid fa-star"></i></span>
+              <div>
+                <h2>Favorites</h2>
+                <p>Quick access to starred contacts</p>
+              </div>
+            </header>
+            <div class="quick-body" id="favoriteList"></div>
+          </section>
+          <section class="quick-card emergency-card">
+            <header>
+              <span class="quick-icon"
+                ><i class="fa-solid fa-heart-pulse"></i
+              ></span>
+              <div>
+                <h2>Emergency</h2>
+                <p>Important contacts for urgent calls</p>
+              </div>
+            </header>
+            <div class="quick-body" id="emergencyList"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="addContactForm">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5 fw-bold" id="contactModalTitle">
+              Add New Contact
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="text-center">
+              <span class="fa-stack fa-2x">
+                <i class="fa-solid fa-circle fa-stack-2x text-info"></i>
+                <i class="fa-solid fa-user fa-stack-1x fa-inverse"></i>
+              </span>
+              <div class="d-flex justify-content-center mb-4">
+                <div
+                  onclick="printHello()"
+                  class="btn bg-dark-subtle d-flex p-2 mt-3"
+                >
+                  <i class="fa-solid fa-camera mt-1"></i>
+                  <span class="ms-1">Change Photo</span>
+                </div>
+              </div>
+            </div>
+            <label
+              >Full Name *<input
+                oninput="validation(this)"
+                class="form-control"
+                id="fname"
+                required
+            /></label>
+            <div class="alert alert-danger p-2 mt-1 mb-0 d-none">
+              Error Full Name
+            </div>
+            <label
+              >Phone Number *<input
+                oninput="validation(this)"
+                class="form-control"
+                id="phone"
+                required
+            /></label>
+            <div class="alert alert-danger p-2 mt-1 mb-0 d-none">
+              Error Phone Number
+            </div>
+            <label
+              >Email Address<input
+                oninput="validation(this)"
+                class="form-control"
+                id="email"
+                type="email"
+            /></label>
+            <div class="alert alert-danger p-2 mt-1 mb-0 d-none">
+              Error email
+            </div>
+            <label
+              >Address<input
+                oninput="validation(this)"
+                class="form-control"
+                placeholder="Enter Address"
+                id="address"
+                type="text"
+              />
+            </label>
+            <div class="alert alert-danger p-2 mt-1 mb-0 d-none">Error Add</div>
+            <label class="form-label">
+              Group
+              <select
+                oninput="validation(this)"
+                id="group"
+                class="form-select custom-input"
+              >
+                <option selected disabled>Select a group</option>
+
+                <option>Family</option>
+
+                <option>Friends</option>
+
+                <option>Work</option>
+
+                <option>School</option>
+
+                <option>Others</option>
+              </select>
+            </label>
+            <div class="alert alert-danger p-2 mt-1 mb-0 d-none">
+              Error Full Name
+            </div>
+            <!--  -->
+            <label class="form-label">
+              Notes
+              <textarea
+                oninput="validation(this)"
+                style="resize: none"
+                id="note"
+                rows="2"
+                class="form-control custom-input"
+                placeholder="Product Description"
+              ></textarea>
+            </label>
+            <div class="alert alert-danger p-2 mt-1 mb-0 d-none">
+              Error notes
+            </div>
+
+            <input
+              type="checkbox"
+              id="fav"
+              onclick=""
+              value="fav"
+              class="d-inline"
+            />
+            <label for="fav" class="d-inline me-3"
+              ><span class="fa-solid fa-star me-1 text-warning"></span> FAvorite
+            </label>
+            <input onclick="" type="checkbox" id="eme" name="eme" value="eme" />
+            <label for="eme" class="d-inline"
+              ><span class="fa-solid fa-heart-pulse me-1 text-danger"></span>
+              FAvorite
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-light" type="button" data-bs-dismiss="modal">
+              Cancel</button
+            ><button
+              class="btn btn-primary"
+              id="saveContactButton"
+              type="button"
+              onclick="addCont()"
+            >
+              Save contact
+            </button>
+            <button
+              class="btn btn-success d-none"
+              id="upContactButton"
+              type="button"
+              onclick="update()"
+              data-bs-dismiss="modal"
+            >
+              update contact
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/m.js"></script>
+  </body>
+</html>

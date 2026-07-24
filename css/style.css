@@ -1,0 +1,554 @@
+
+
+:root {
+  --ink: #172033;
+  --muted: #68748a;
+  --purple: #6c2cff;
+  --blue: #246bfd;
+  --line: #e7eaf0;
+  --bg: #f8f9fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 Inter, Arial, sans-serif;
+}
+
+.app-container {
+  max-width: 1238px;
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: center;
+  
+  height: 70px;
+  background: #fff;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.brand {
+  color: var(--ink);
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 45px;
+  height: 43px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8137ff, #5720e7);
+  color: #fff;
+  box-shadow: 0 9px 16px #6c2cff45;
+  font-size: 19px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.8px;
+}
+
+.brand strong span {
+  color: var(--purple);
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.top-actions {
+  gap: 19px;
+}
+
+.add-contact {
+  padding: 11px 19px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #782dff, #5e28e7);
+  color: #fff;
+  box-shadow: 0 6px 12px #652cff24;
+  font-weight: 700;
+}
+
+.add-contact i {
+  margin-right: 7px;
+}
+
+.icon-button {
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  color: #667185;
+  font-size: 16px;
+}
+
+.user-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.stat-card {
+  display: flex;
+  height: 91px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #e8ebef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 2px #1b25300d, 0 2px 6px #1b253010;
+}
+
+.stat-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 18px;
+}
+
+.total {
+  background: #246bfd;
+  box-shadow: 0 9px 17px #246bfd3d;
+}
+
+.favorite {
+  background: #ff9200;
+  box-shadow: 0 9px 17px #ff920035;
+}
+
+.emergency {
+  background: #f90045;
+  box-shadow: 0 9px 17px #f9004535;
+}
+
+.stat-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.stat-card strong {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.section-heading h1 {
+  margin: 0 0 2px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+}
+
+.section-heading p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.search-box {
+  display: flex;
+  width: 100%;
+  height: 51px;
+  align-items: center;
+  padding: 0 16px;
+  border: 1px solid #dfe4ec;
+  border-radius: 12px;
+  background: #fff;
+  color: #94a0b5;
+}
+
+.search-box input {
+  flex: 1;
+  margin-left: 13px;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: 500 14px Inter, sans-serif;
+}
+
+.search-box input::placeholder {
+  color: #98a4b8;
+}
+
+.contact-card {
+  max-width: 426px;
+  overflow: hidden;
+  border: 1px solid #eaedf1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 3px #1b25300b, 0 2px 8px #1b25300d;
+}
+
+.contact-main {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 16px 17px 8px;
+}
+
+.initial-avatar {
+  position: relative;
+  display: grid;
+  width: 57px;
+  height: 57px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff155b, #e90070);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.initial-avatar i {
+  position: absolute;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+.badge-star {
+  top: -4px;
+  right: -4px;
+  background: #ffb800;
+}
+
+.badge-heart {
+  right: -5px;
+  bottom: -4px;
+  background: #ff195a;
+}
+
+.contact-copy h2,
+.quick-card h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.contact-copy p,
+.contact-info p {
+  margin: 5px 0;
+  color: #68748a;
+}
+
+.detail-icon {
+  display: inline-grid;
+  width: 28px;
+  height: 27px;
+  margin-right: 8px;
+  place-items: center;
+  border-radius: 7px;
+}
+
+.phone {
+  background: #e9f0ff;
+  color: #3974ff;
+}
+
+.email {
+  background: #f2edff;
+  color: #7c35f7;
+}
+
+.location {
+  background: #dff9ef;
+  color: #00a973;
+}
+
+.contact-info {
+  padding: 0 17px 11px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.tags span {
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.family {
+  background: #e6efff;
+  color: #246bfd;
+}
+
+.urgent {
+  background: #fff0f4;
+  color: #f40045;
+}
+
+.urgent i {
+  margin-right: 3px;
+}
+
+.contact-actions {
+  display: flex;
+  min-height: 59px;
+  justify-content: space-between;
+  padding: 11px 17px;
+  border-top: 1px solid #edf0f3;
+}
+
+.action {
+  width: 36px;
+  height: 36px;
+  margin-right: 7px;
+  border: 0;
+  border-radius: 8px;
+  background: #f7f8fa;
+  color: #68748a;
+}
+
+.action:last-child {
+  margin-right: 0;
+}
+
+.call {
+  background: #e7fbf2;
+  color: #009e6c;
+}
+
+.mail {
+  background: #f3efff;
+  color: #7029f5;
+}
+
+.star-toggle.active {
+  background: #fff9e9;
+  color: #ffb500;
+}
+
+.heart-toggle.active {
+  background: #fff0f4;
+  color: #fa1454;
+}
+
+.action:hover {
+  filter: brightness(0.96);
+}
+
+.quick-panels {
+  display: flex;
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.quick-card {
+  overflow: hidden;
+  border: 1px solid #e9ebef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 3px #1b25300b, 0 2px 8px #1b25300d;
+}
+
+.quick-card header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 20px;
+}
+
+.favorite-card header {
+  background: #fff8ed;
+}
+
+.emergency-card header {
+  background: #fff1f2;
+}
+
+.quick-icon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border-radius: 10px;
+  color: white;
+}
+
+.favorite-card .quick-icon {
+  background: #ff9200;
+  box-shadow: 0 6px 12px #ff92003b;
+}
+
+.emergency-card .quick-icon {
+  background: #f90045;
+  box-shadow: 0 6px 12px #f900453b;
+}
+
+.quick-card h2 {
+  font-size: 16px;
+}
+
+.quick-card header p {
+  margin: 1px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.quick-body {
+  padding: 13px;
+}
+
+.quick-contact {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 11px;
+  background: #f8f9fb;
+}
+
+.quick-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #efff15, #e90070);
+  color: #fff;
+  font-weight: 700;
+}
+.quick-evatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff5715, #e90070);
+  color: #fff;
+  font-weight: 700;
+}
+
+.quick-contact h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.quick-contact p {
+  margin: 1px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.quick-call {
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 8px;
+}
+
+.favorite-card .quick-call {
+  background: #dff9ef;
+  color: #009e6c;
+}
+
+.emergency-card .quick-call {
+  background: #ffe6eb;
+  color: #f90045;
+}
+
+.empty-state {
+  max-width: 426px;
+  padding: 28px;
+  border: 1px dashed #ccd4e0;
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.modal-body label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.modal-body input {
+  margin-top: 5px;
+}
+
+.btn-primary {
+  border-color: var(--purple);
+  background: var(--purple);
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    height: auto;
+    padding: 14px 0;
+  }
+
+  .top-actions {
+    gap: 6px;
+  }
+
+  .add-contact {
+    padding: 11px 13px;
+    font-size: 0;
+  }
+
+  .add-contact i {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .icon-button {
+    padding: 5px;
+  }
+
+  .user-photo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand strong {
+    font-size: 20px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .app-container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .contact-card {
+    max-width: none;
+  }
+
+  .quick-panels {
+    margin-top: 2px;
+  }
+}
